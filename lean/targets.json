@@ -24,6 +24,30 @@
           "value": "这一猜想检验全部实数平移下的范数等式能否刻画可由等角测量实现的 Gram 矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "单效应时维数也为一，非对角条件为空。维数等于效应数以及效应数等于维数平方这两个端点仍适用参照存在的前提。",
+        "correspondence": {
+          "conclusion": "存在同一测量空间、同一效应数的等角测量，其平方根 Gram 矩阵等于待比较测量的平方根 Gram 矩阵。",
+          "correspondence": "原论文的候选测量与参照在 Lean 中是有限指标的复矩阵族。式五的归一化算子重叠乘以两项权重后等于 Lean 中的迹条件。",
+          "definitions": "第一节规定有限维复测量的效应及其半正定平方根。式五规定等角条件，式十九规定平方根 Gram 矩阵。",
+          "hypotheses": "在原论文的维数范围内，选择等角参照、非零效应数相同的待比较测量和任意一个酉不变范数。要求这个范数下全部实数平移同时取等。",
+          "reviewer": "site-review-X0e2bE8d9icC_8LuA_qGsmfkljurhz75FpIQz5bsQK0",
+          "scope": "该命题对应原作者独立提出的猜想一。原论文的范数不等式是背景，附录 C 的猜想二和猜想三分别另有独立陈述。",
+          "source_statement": "Liu 与 DeBrota 的固定预印本第四页第四节猜想一，在式二十四后给出所有实数平移等式成立的必要条件。"
+        },
+        "dependencies": "数学对应使用原论文第一节、第四节和附录 B。Lean 目标导入 Mathlib，使用矩阵秩、矩阵迹、半正定性和矩阵的连续函数演算平方根。",
+        "domains": "维数与效应数是正整数，效应数处于维数到维数平方的闭区间内。范数的定义域是以效应数为阶的复方阵，平移量属于实数。",
+        "evidence": {
+          "audit_sha256": "4afa8fbb6a13cb53fa1fa1e9c3aa0aec0d6bd3d79300a122d955954ff13fc3da",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b5f2d977555ea513174d251b93ca2be1aabdd7d995b65fa0e1253b0cedebb6ab"
+        },
+        "nonvacuity": "当维数等于效应数时，可由正交基的秩一投影构成等角参照。在 Frobenius 范数下把参照直接用作待比较测量，全部前提均可满足。",
+        "preparer": "site-publication-d4a4d1d9d955b4ac5ef840d88959a8332ed02602",
+        "reviewer": "site-review-X0e2bE8d9icC_8LuA_qGsmfkljurhz75FpIQz5bsQK0",
+        "source_sha256": "1966f67f91c46ef114bbb83da7f540fd4a0a9f148254a688995c83b8fa1bb476",
+        "target_digest": "8a330d9fbde7545c7a6b96bbee96b05973eee3236d5405c6f76a8b08934a4a6d"
+      },
       "source": {
         "authors": [
           "Yizhou Liu",
@@ -35,7 +59,7 @@
         "revision": "d4a4d1d9d955b4ac5ef840d88959a8332ed02602",
         "sha256": "1966f67f91c46ef114bbb83da7f540fd4a0a9f148254a688995c83b8fa1bb476"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8a330d9fbde7545c7a6b96bbee96b05973eee3236d5405c6f76a8b08934a4a6d"
     }
   }

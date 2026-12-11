@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(d,n\\) be positive integers with \\(d\\le n\\le d^2\\). For a POVM \\(E=(E_i)_{i=1}^n\\) with \\(n\\) nonzero effects on \\(\\mathbb C^d\\), let \\(S(E)\\) be the Gram matrix of its positive semidefinite square roots,",
+      "id": "dimensions",
+      "lean_fragment": "  ∀ d n : ℕ, 0 < d → d ≤ n → n ≤ d ^ 2 →\n    let Effect := Matrix (Fin d) (Fin d) ℂ\n    let Gram := Matrix (Fin n) (Fin n) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The effects of a POVM on \\(\\mathbb C^d\\) are positive semidefinite operators with \\(\\sum_{i=1}^n E_i=I_d\\). All \\(n\\) effects here are nonzero. An equiangular POVM is a POVM of rank-one effects with equal trace \\(d/n\\) and constant Hilbert–Schmidt inner product between effects with distinct indices. For such a POVM the common inner product is",
+      "id": "povm",
+      "lean_fragment": "    let isPOVM : (Fin n → Effect) → Prop := fun E =>\n      (∀ i, (E i).PosSemidef ∧ E i ≠ 0) ∧ ∑ i, E i = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The effects of a POVM on \\(\\mathbb C^d\\) are positive semidefinite operators with \\(\\sum_{i=1}^n E_i=I_d\\). All \\(n\\) effects here are nonzero. An equiangular POVM is a POVM of rank-one effects with equal trace \\(d/n\\) and constant Hilbert–Schmidt inner product between effects with distinct indices. For such a POVM the common inner product is",
+      "id": "equiangular-rank-and-weight",
+      "lean_fragment": "    let isEA : (Fin n → Effect) → Prop := fun E =>\n      isPOVM E ∧\n      (∀ i, Matrix.rank (E i) = 1 ∧ Matrix.trace (E i) = (d : ℂ) / n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\n\\operatorname{tr}(F_iF_j)=\\frac{d(n-d)}{n^2(n-1)}\\qquad(i\\ne j).\n\\]\nThis condition on distinct indices is vacuous when \\(n=1\\). The norm is a norm on the complex vector space of matrices and is invariant under multiplication on either side by unitary matrices. The comparison is conditional on the existence of the equiangular reference \\(F\\) at the chosen \\(d,n\\).",
+      "id": "equiangular-overlap",
+      "lean_fragment": "      (∀ i j, i ≠ j →\n        Matrix.trace (E i * E j) =\n          (d : ℂ) * ((n : ℂ) - d) / ((n : ℂ) ^ 2 * ((n : ℂ) - 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(d,n\\) be positive integers with \\(d\\le n\\le d^2\\). For a POVM \\(E=(E_i)_{i=1}^n\\) with \\(n\\) nonzero effects on \\(\\mathbb C^d\\), let \\(S(E)\\) be the Gram matrix of its positive semidefinite square roots,\n\\[\nS(E)_{ij}=\\operatorname{tr}\\!\\bigl(\\sqrt{E_i}\\sqrt{E_j}\\bigr).\n\\]",
+      "id": "square-root-gram",
+      "lean_fragment": "    let gram : (Fin n → Effect) → Gram := fun E i j =>\n      Matrix.trace (CFC.sqrt (E i) * CFC.sqrt (E j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This condition on distinct indices is vacuous when \\(n=1\\). The norm is a norm on the complex vector space of matrices and is invariant under multiplication on either side by unitary matrices. The comparison is conditional on the existence of the equiangular reference \\(F\\) at the chosen \\(d,n\\).",
+      "id": "fixed-unitarily-invariant-norm",
+      "lean_fragment": "    let isUnitary : Gram → Prop := fun U =>\n      Matrix.conjTranspose U * U = 1 ∧ U * Matrix.conjTranspose U = 1\n    let isUnitarilyInvariantNorm : (Gram → ℝ) → Prop := fun N =>\n      (∀ A, 0 ≤ N A) ∧\n      (∀ A, N A = 0 ↔ A = 0) ∧\n      (∀ (z : ℂ) (A : Gram), N (z • A) = ‖z‖ * N A) ∧\n      (∀ A B, N (A + B) ≤ N A + N B) ∧\n      (∀ U V A, isUnitary U → isUnitary V → N (U * A * V) = N A)\n    ∀ (F E : Fin n → Effect) (N : Gram → ℝ),\n      isEA F → isPOVM E → isUnitarilyInvariantNorm N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix any equiangular POVM \\(F\\) with the same dimension and number of effects, and fix any unitarily invariant norm \\(\\lVert\\cdot\\rVert\\) on \\(\\mathbb C^{n\\times n}\\). Suppose that the following equality holds for every \\(\\gamma\\in\\mathbb R\\).",
+      "id": "equiangular-reference",
+      "lean_fragment": "    ∀ (F E : Fin n → Effect) (N : Gram → ℝ),\n      isEA F → isPOVM E → isUnitarilyInvariantNorm N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix any equiangular POVM \\(F\\) with the same dimension and number of effects, and fix any unitarily invariant norm \\(\\lVert\\cdot\\rVert\\) on \\(\\mathbb C^{n\\times n}\\). Suppose that the following equality holds for every \\(\\gamma\\in\\mathbb R\\).\n\\[\n\\lVert S(F)-\\gamma I_n\\rVert=\\lVert S(E)-\\gamma I_n\\rVert.\n\\]",
+      "id": "equality-for-all-real-shifts",
+      "lean_fragment": "    ∀ (F E : Fin n → Effect) (N : Gram → ℝ),\n      isEA F → isPOVM E → isUnitarilyInvariantNorm N →\n      (∀ γ : ℝ, N (gram F - (γ : ℂ) • (1 : Gram)) =\n        N (gram E - (γ : ℂ) • (1 : Gram))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then there exists an equiangular POVM \\(G\\) with \\(n\\) effects on \\(\\mathbb C^d\\) such that \\(S(E)=S(G)\\).",
+      "id": "equiangular-gram-realization",
+      "lean_fragment": "      (∀ γ : ℝ, N (gram F - (γ : ℂ) • (1 : Gram)) =\n        N (gram E - (γ : ℂ) • (1 : Gram))) →\n      ∃ G : Fin n → Effect, isEA G ∧ gram E = gram G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d4a4d1d9d955b4ac5ef840d88959a8332ed02602",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies the reference measurement, each admissible comparison measurement, and a single unitarily invariant norm held fixed across all real shifts. The conclusion asks for an equiangular realization of the comparison Gram matrix.",
+      "credit": "Yizhou Liu and John B. DeBrota introduced the measurement definitions in Section One, proved the norm comparison in Theorem One, and posed its equality conjecture in Section Four of their 2021 paper.",
+      "motivation": "Theorem One gives a lower bound for shifted Gram matrix norms using an equiangular reference measurement. The conjecture asks whether attaining the same value at every real shift forces the comparison Gram matrix to have an equiangular realization.",
+      "statement": "Let \\(d,n\\) be positive integers with \\(d\\le n\\le d^2\\). For a POVM \\(E=(E_i)_{i=1}^n\\) with \\(n\\) nonzero effects on \\(\\mathbb C^d\\), let \\(S(E)\\) be the Gram matrix of its positive semidefinite square roots,\n\\[\nS(E)_{ij}=\\operatorname{tr}\\!\\bigl(\\sqrt{E_i}\\sqrt{E_j}\\bigr).\n\\]\nFix any equiangular POVM \\(F\\) with the same dimension and number of effects, and fix any unitarily invariant norm \\(\\lVert\\cdot\\rVert\\) on \\(\\mathbb C^{n\\times n}\\). Suppose that the following equality holds for every \\(\\gamma\\in\\mathbb R\\).\n\\[\n\\lVert S(F)-\\gamma I_n\\rVert=\\lVert S(E)-\\gamma I_n\\rVert.\n\\]\nThen there exists an equiangular POVM \\(G\\) with \\(n\\) effects on \\(\\mathbb C^d\\) such that \\(S(E)=S(G)\\).",
+      "title": "Liu–DeBrota Conjecture One on equality for equiangular quantum measurements"
+    },
+    "zh": {
+      "contribution": "形式化明确给定等角参照、待比较测量，以及在所有实数平移中保持固定的一个酉不变范数。结论要求待比较测量的 Gram 矩阵具有等角实现。",
+      "credit": "Yizhou Liu 与 John B. DeBrota 在二〇二一年论文的第一节给出测量定义，在定理一证明范数比较，并在第四节提出关于取等的猜想一。",
+      "motivation": "定理一用等角参照测量给出平移后 Gram 矩阵范数的下界。猜想一询问在所有实数平移下都取得相同的范数值，是否足以推出待比较的 Gram 矩阵具有等角实现。",
+      "statement": "设 \\(d,n\\) 为正整数且 \\(d\\le n\\le d^2\\)。给定 \\(\\mathbb C^d\\) 上具有 \\(n\\) 个非零效应的 POVM \\(E=(E_i)_{i=1}^n\\)，记其效应的半正定平方根所成的 Gram 矩阵为 \\(S(E)\\)，其中\n\\[\nS(E)_{ij}=\\operatorname{tr}\\!\\bigl(\\sqrt{E_i}\\sqrt{E_j}\\bigr).\n\\]\n任取同一维数、同一效应数的等角 POVM \\(F\\)，并固定 \\(\\mathbb C^{n\\times n}\\) 上任意一个酉不变范数 \\(\\lVert\\cdot\\rVert\\)。假设对每个 \\(\\gamma\\in\\mathbb R\\) 都有下列等式。\n\\[\n\\lVert S(F)-\\gamma I_n\\rVert=\\lVert S(E)-\\gamma I_n\\rVert.\n\\]\n则存在 \\(\\mathbb C^d\\) 上具有 \\(n\\) 个效应的等角 POVM \\(G\\)，使得 \\(S(E)=S(G)\\)。",
+      "title": "Liu–DeBrota 关于等角量子测量范数等号情形的猜想一"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-222158-8AEC-LiuDeBrotaEquiangularMeasurementNormEquality",
+  "review_scope": {
+    "boundary_cases": "单效应时维数也为一，非对角条件为空。维数等于效应数以及效应数等于维数平方这两个端点仍适用参照存在的前提。",
+    "correspondence": {
+      "conclusion": "存在同一测量空间、同一效应数的等角测量，其平方根 Gram 矩阵等于待比较测量的平方根 Gram 矩阵。",
+      "correspondence": "原论文的候选测量与参照在 Lean 中是有限指标的复矩阵族。式五的归一化算子重叠乘以两项权重后等于 Lean 中的迹条件。",
+      "definitions": "第一节规定有限维复测量的效应及其半正定平方根。式五规定等角条件，式十九规定平方根 Gram 矩阵。",
+      "hypotheses": "在原论文的维数范围内，选择等角参照、非零效应数相同的待比较测量和任意一个酉不变范数。要求这个范数下全部实数平移同时取等。",
+      "reviewer": "site-review-X0e2bE8d9icC_8LuA_qGsmfkljurhz75FpIQz5bsQK0",
+      "scope": "该命题对应原作者独立提出的猜想一。原论文的范数不等式是背景，附录 C 的猜想二和猜想三分别另有独立陈述。",
+      "source_statement": "Liu 与 DeBrota 的固定预印本第四页第四节猜想一，在式二十四后给出所有实数平移等式成立的必要条件。"
+    },
+    "dependencies": "数学对应使用原论文第一节、第四节和附录 B。Lean 目标导入 Mathlib，使用矩阵秩、矩阵迹、半正定性和矩阵的连续函数演算平方根。",
+    "domains": "维数与效应数是正整数，效应数处于维数到维数平方的闭区间内。范数的定义域是以效应数为阶的复方阵，平移量属于实数。",
+    "nonvacuity": "当维数等于效应数时，可由正交基的秩一投影构成等角参照。在 Frobenius 范数下把参照直接用作待比较测量，全部前提均可满足。",
+    "preparer": "site-publication-d4a4d1d9d955b4ac5ef840d88959a8332ed02602",
+    "reviewer": "site-review-X0e2bE8d9icC_8LuA_qGsmfkljurhz75FpIQz5bsQK0",
+    "source_sha256": "1966f67f91c46ef114bbb83da7f540fd4a0a9f148254a688995c83b8fa1bb476",
+    "target_digest": "8a330d9fbde7545c7a6b96bbee96b05973eee3236d5405c6f76a8b08934a4a6d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yizhou Liu",
+      "John B. DeBrota"
+    ],
+    "locator": "Page four, Section Four on orthogonality, Conjecture One and Equation Twenty-Four, immediately after Theorem One and its corollary.",
+    "path": "README.md",
+    "prior_credit": "Liu and DeBrota defined the equiangular reference in Section One, proved the comparison in Theorem One and posed its equality conjecture in Section Four.",
+    "revision": "d4a4d1d9d955b4ac5ef840d88959a8332ed02602",
+    "sha256": "1966f67f91c46ef114bbb83da7f540fd4a0a9f148254a688995c83b8fa1bb476"
+  },
+  "source_digest": "1966f67f91c46ef114bbb83da7f540fd4a0a9f148254a688995c83b8fa1bb476",
+  "sources": {
+    "README.md": {
+      "sha256": "1966f67f91c46ef114bbb83da7f540fd4a0a9f148254a688995c83b8fa1bb476"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 0 < d → d ≤ n → n ≤ d ^ 2 →\n    let Effect := Matrix (Fin d) (Fin d) ℂ\n    let Gram := Matrix (Fin n) (Fin n) ℂ\n    let isPOVM : (Fin n → Effect) → Prop := fun E =>\n      (∀ i, (E i).PosSemidef ∧ E i ≠ 0) ∧ ∑ i, E i = 1\n    let isEA : (Fin n → Effect) → Prop := fun E =>\n      isPOVM E ∧\n      (∀ i, Matrix.rank (E i) = 1 ∧ Matrix.trace (E i) = (d : ℂ) / n) ∧\n      (∀ i j, i ≠ j →\n        Matrix.trace (E i * E j) =\n          (d : ℂ) * ((n : ℂ) - d) / ((n : ℂ) ^ 2 * ((n : ℂ) - 1)))\n    let gram : (Fin n → Effect) → Gram := fun E i j =>\n      Matrix.trace (CFC.sqrt (E i) * CFC.sqrt (E j))\n    let isUnitary : Gram → Prop := fun U =>\n      Matrix.conjTranspose U * U = 1 ∧ U * Matrix.conjTranspose U = 1\n    let isUnitarilyInvariantNorm : (Gram → ℝ) → Prop := fun N =>\n      (∀ A, 0 ≤ N A) ∧\n      (∀ A, N A = 0 ↔ A = 0) ∧\n      (∀ (z : ℂ) (A : Gram), N (z • A) = ‖z‖ * N A) ∧\n      (∀ A B, N (A + B) ≤ N A + N B) ∧\n      (∀ U V A, isUnitary U → isUnitary V → N (U * A * V) = N A)\n    ∀ (F E : Fin n → Effect) (N : Gram → ℝ),\n      isEA F → isPOVM E → isUnitarilyInvariantNorm N →\n      (∀ γ : ℝ, N (gram F - (γ : ℂ) • (1 : Gram)) =\n        N (gram E - (γ : ℂ) • (1 : Gram))) →\n      ∃ G : Fin n → Effect, isEA G ∧ gram E = gram G\n",
+    "state": "preparing",
+    "target_digest": "8a330d9fbde7545c7a6b96bbee96b05973eee3236d5405c6f76a8b08934a4a6d"
+  },
+  "target_id": "proposition"
+}
