@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-222158-8AEC-LiuDeBrotaEquiangularMeasurementNormEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(d,n\\) be positive integers with \\(d\\le n\\le d^2\\). For a POVM \\(E=(E_i)_{i=1}^n\\) with \\(n\\) nonzero effects on \\(\\mathbb C^d\\), let \\(S(E)\\) be the Gram matrix of its positive semidefinite square roots,\n\\[\nS(E)_{ij}=\\operatorname{tr}\\!\\bigl(\\sqrt{E_i}\\sqrt{E_j}\\bigr).\n\\]\nFix any equiangular POVM \\(F\\) with the same dimension and number of effects, and fix any unitarily invariant norm \\(\\lVert\\cdot\\rVert\\) on \\(\\mathbb C^{n\\times n}\\). Suppose that the following equality holds for every \\(\\gamma\\in\\mathbb R\\).\n\\[\n\\lVert S(F)-\\gamma I_n\\rVert=\\lVert S(E)-\\gamma I_n\\rVert.\n\\]\nThen there exists an equiangular POVM \\(G\\) with \\(n\\) effects on \\(\\mathbb C^d\\) such that \\(S(E)=S(G)\\).",
+          "title": "Liu–DeBrota Conjecture One on equality for equiangular quantum measurements",
+          "value": "The conjecture asks whether the entire family of equal shifted norms forces the measurement's Gram matrix to be realizable by an equiangular measurement."
+        },
+        "zh": {
+          "statement": "设 \\(d,n\\) 为正整数且 \\(d\\le n\\le d^2\\)。给定 \\(\\mathbb C^d\\) 上具有 \\(n\\) 个非零效应的 POVM \\(E=(E_i)_{i=1}^n\\)，记其效应的半正定平方根所成的 Gram 矩阵为 \\(S(E)\\)，其中\n\\[\nS(E)_{ij}=\\operatorname{tr}\\!\\bigl(\\sqrt{E_i}\\sqrt{E_j}\\bigr).\n\\]\n任取同一维数、同一效应数的等角 POVM \\(F\\)，并固定 \\(\\mathbb C^{n\\times n}\\) 上任意一个酉不变范数 \\(\\lVert\\cdot\\rVert\\)。假设对每个 \\(\\gamma\\in\\mathbb R\\) 都有下列等式。\n\\[\n\\lVert S(F)-\\gamma I_n\\rVert=\\lVert S(E)-\\gamma I_n\\rVert.\n\\]\n则存在 \\(\\mathbb C^d\\) 上具有 \\(n\\) 个效应的等角 POVM \\(G\\)，使得 \\(S(E)=S(G)\\)。",
+          "title": "Liu–DeBrota 关于等角量子测量范数等号情形的猜想一",
+          "value": "这一猜想检验全部实数平移下的范数等式能否刻画可由等角测量实现的 Gram 矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yizhou Liu",
+          "John B. DeBrota"
+        ],
+        "locator": "Page four, Section Four on orthogonality, Conjecture One and Equation Twenty-Four, immediately after Theorem One and its corollary.",
+        "path": "README.md",
+        "prior_credit": "Liu and DeBrota defined the equiangular reference in Section One, proved the comparison in Theorem One and posed its equality conjecture in Section Four.",
+        "revision": "d4a4d1d9d955b4ac5ef840d88959a8332ed02602",
+        "sha256": "1966f67f91c46ef114bbb83da7f540fd4a0a9f148254a688995c83b8fa1bb476"
+      },
+      "state": "preparing",
+      "target_digest": "8a330d9fbde7545c7a6b96bbee96b05973eee3236d5405c6f76a8b08934a4a6d"
+    }
+  }
 }
