@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "上下端点都包含在范围内，效应数为一时迫使维数也为一。",
+      "clause": "dimensions",
+      "conclusion": "该范围内比较同一维数和效应数的测量，结论中的见证沿用这两个参数。",
+      "definitions": "效应矩阵以维数为行列大小，平方根 Gram 矩阵以效应数为行列大小。",
+      "dependencies": "以 Fin 作为指标并把测量算子写成复矩阵，等同于在有限维复 Hilbert 空间选定正交基。",
+      "hypotheses": "维数必须为正，效应数以维数为下界，以维数平方为上界，因此也必为正。",
+      "nonvacuity": "维数与效应数相等时，任取一个正交基的秩一投影可构成等角参照。",
+      "quantifiers": "对维数和效应数分别作全称量化，正性和两个上下界共同决定适用范围。",
+      "scope_and_credit": "两端的维数约束来自 Liu 与 DeBrota 对等角测量的定义和定理一的讨论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单效应的归一化条件要求该效应恰为恒等算子。并列多个指标仍各自受非零条件约束。",
+      "clause": "povm",
+      "conclusion": "等角参照及最终等角见证也通过等角定义继承同一个 POVM 谓词。",
+      "definitions": "效应是复矩阵。半正定性已包含 Hermitian 条件，矩阵单位元是测量空间的恒等算子。",
+      "dependencies": "第一节给出半正定性与归一化，定理一明确排除零效应。",
+      "hypotheses": "比较测量须恰有选定数目的非零效应，且全族之和为恒等算子。",
+      "nonvacuity": "正交基上的秩一投影全族逐项非零半正定，求和为恒等算子。",
+      "quantifiers": "每一个带标号的效应逐项满足半正定性和非零性，全族另有一个求和等式。",
+      "scope_and_credit": "该谓词对应原文以测量结果为指标的效应全族，按定理一限定非零结果数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当效应数为一时，维数也为一，唯一效应的迹为一且秩为一。",
+      "clause": "equiangular-rank-and-weight",
+      "conclusion": "结论中的等角见证因此满足相同的秩一和等迹要求，并具有原维数和效应数。",
+      "definitions": "在非零半正定效应上，把效应除以正的迹会给出原文的归一化算子，保持秩为一。",
+      "dependencies": "式一把权重定义为迹，式五指定每个权重为维数除以效应数。",
+      "hypotheses": "等角测量先满足 POVM 条件，然后再要求每个效应秩为一且具有共同迹。",
+      "nonvacuity": "正交基上的秩一投影具有迹一，当维数等于效应数时正好符合共同权重。",
+      "quantifiers": "等角测量的秩和迹条件都对每个效应分别量化，参照与见证使用同一个定义。",
+      "scope_and_credit": "这些条件属于 Liu 与 DeBrota 的等角测量定义，也适用于最后的等角见证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当有不同指标对时效应数至少为二，分母非零。单效应时该蕴含的前件无法满足。",
+      "clause": "equiangular-overlap",
+      "conclusion": "这一共同重叠常数约束参照和结论见证的效应，各自都满足同一个等角条件。",
+      "definitions": "半正定效应是 Hermitian 矩阵，所以它们的 Hilbert–Schmidt 内积等于乘积的迹。",
+      "dependencies": "这个分式由式一和式五直接得到。先转成复数再作除法保留分式的值。",
+      "hypotheses": "式五给出归一化算子的重叠，将两个维数除以效应数的权重乘入便得到冻结原稿中的分式。",
+      "nonvacuity": "当维数等于效应数且至少为二时，正交基的投影两两乘积为零，符合分子为零的条件。",
+      "quantifiers": "非对角条件覆盖任意两个不同的指标，两指标独立选取。",
+      "scope_and_credit": "论文式五写在归一化算子上，原稿和 Lean 用同一条件的效应形式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对角项是该效应的迹。单效应情形保留一个对角项，式十九仍然有定义。",
+      "clause": "square-root-gram",
+      "conclusion": "结论比较的是测量与等角见证的整个 Gram 矩阵，所以同一公式也适用于见证。",
+      "definitions": "两个半正定平方根依指定次序相乘并取普通矩阵迹，得到方阵的对应矩阵元。",
+      "dependencies": "这里的矩阵函数平方根对应有限维半正定算子的谱平方根，矩阵迹按式十九使用。",
+      "hypotheses": "参与范数比较和等角实现的效应都属于半正定的 POVM，因此平方根取原文指定的半正定根。",
+      "nonvacuity": "投影的半正定平方根是它自身，正交基投影构成的 Gram 矩阵等于单位矩阵。",
+      "quantifiers": "对已给定的测量，每个 Gram 矩阵元由两个效应指标唯一确定。",
+      "scope_and_credit": "式十九为本猜想的 Gram 矩阵定义，附录 C 的其他问题也使用这一定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "方阵大小为一时仍能定义复矩阵范数与左右酉作用，所以范数语句覆盖单效应情形。",
+      "clause": "fixed-unitarily-invariant-norm",
+      "conclusion": "在每种合格范数下，猜想分别要求由该范数的一族等式推出等角 Gram 实现。",
+      "definitions": "定义包含非负性、正定性、复数齐次性与三角不等式，并要求在两侧乘酉矩阵时保持数值。",
+      "dependencies": "定理一解释酉不变范数的语境，式二十四在同一个范数记号下量化实平移。",
+      "hypotheses": "范数作用在由效应数决定大小的全部复方阵上，两侧乘法中的酉矩阵大小相同。",
+      "nonvacuity": "Frobenius 范数是该复矩阵空间上的酉不变范数，给出了范数量词的具体实例。",
+      "quantifiers": "对范数作全称量化，选定一个范数后将该同一范数用于所有实数平移。",
+      "scope_and_credit": "Liu 与 DeBrota 的范数设定适用于任意固定酉不变范数，本冻结题面沿用这一读法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "上下端点均可代入。对于某组参数，比较有无实例取决于是否能给出等角参照。",
+      "clause": "equiangular-reference",
+      "conclusion": "结论给出一个等角 Gram 实现。见证与已选参照使用相同的效应数和测量空间。",
+      "definitions": "参照就是一个等角 POVM 的 Gram 矩阵，按同一平方根公式构造。",
+      "dependencies": "原文在式五后说明区间内的等角测量未必存在，定理一的参照要求保留这点。",
+      "hypotheses": "只有所选参照实际满足等角条件时，后续范数等式及结论才产生义务。",
+      "nonvacuity": "取维数等于效应数及一个正交基投影测量作为参照，给出确实存在的输入。",
+      "quantifiers": "任取一个具有指定维数和效应数的等角参照，再比较同一参数下的任意合格测量。",
+      "scope_and_credit": "这是猜想一的等角参照语境。附录 C 另行处理超出这一维数范围的优化问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "平移量涵盖零、正数、负数及一，效应数为一时使用相同的全称前提。",
+      "clause": "equality-for-all-real-shifts",
+      "conclusion": "所有平移的等式一起作为蕴含前件。原文的 only if 将等角实现放在结论一侧。",
+      "definitions": "平移矩阵是该实数嵌入复数后乘以 Gram 矩阵空间的单位矩阵。",
+      "dependencies": "式二十二提供比较背景，附录 B 证明该不等式。这里的取等前提来自式二十四。",
+      "hypotheses": "等式的两边分别对参照和待比较测量采用同一个范数、同一个实数及同一个单位矩阵。",
+      "nonvacuity": "取待比较测量等于一个已存在的等角参照，所有平移等式同时成立。",
+      "quantifiers": "先固定参照、比较测量和范数，随后一个前提要求对每个实数平移量分别有等式。",
+      "scope_and_credit": "这项取等判据由 Liu 与 DeBrota 在第四节独立列为猜想一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单效应时恒等测量本身给出等角见证，矩阵等式仍为整个矩阵的等式。",
+      "clause": "equiangular-gram-realization",
+      "conclusion": "等角 POVM 的存在及其 Gram 矩阵与待比较矩阵相等，正是待推出的结论。",
+      "definitions": "文中说该矩阵是某个等角 POVM 的 S 矩阵，Lean 用等角谓词与 Gram 矩阵等式表达。",
+      "dependencies": "结论依赖已定义的等角谓词与式十九的 Gram 构造，第四节的 only if 决定方向。",
+      "hypotheses": "等角见证复用既定维数、效应数和等角定义，等式比较它与待比较测量的全部矩阵元。",
+      "nonvacuity": "将等角参照也作为待比较测量时，可直接选参照作为 Gram 实现见证。",
+      "quantifiers": "在给定参照、测量和范数并假定全部平移等式之后，结论存在量化一个与待比较测量同维数、同效应数的等角见证。",
+      "scope_and_credit": "这是原作者猜想一中陈述的 Gram 实现问题，保留见证测量与被比较测量之间的区分。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b5f2d977555ea513174d251b93ca2be1aabdd7d995b65fa0e1253b0cedebb6ab",
+  "repository": "lean4human/L4H-20261211-222158-8AEC-LiuDeBrotaEquiangularMeasurementNormEquality",
+  "reviewer_operation": "site-review-X0e2bE8d9icC_8LuA_qGsmfkljurhz75FpIQz5bsQK0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定原文的第四节定理一先给出适用的效应数、等角参照和酉不变范数语境。猜想一在式二十四及紧随的文句中要求同一个范数对每一实数平移取等，并以等角 Gram 实现为必要条件。第一节的式一、式三后文和式五给出效应、平方根及等角条件，第四节式十九给出 Gram 矩阵。逐项核对冻结 README、双语题面与 Lean 后，维数、对象、量词及方向一致。附录 B 的不等式证明和附录 C 的独立猜想已按各自范围归属。",
+  "source_digest": "1966f67f91c46ef114bbb83da7f540fd4a0a9f148254a688995c83b8fa1bb476",
+  "target_id": "proposition"
+}
